@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RALLYCADE — Motion Cricket & Coach</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==================== LOBBY SCREEN ==================== -->
+  <div id="lobby-screen">
+    <div class="lobby-backdrop">
+      <div class="floodlight-left"></div>
+      <div class="floodlight-right"></div>
+      <div class="stadium-arc"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <div class="top-nav">
+      <div class="nav-left">
+        <button class="pill-btn" id="btn-games">‹ Games</button>
+        <div class="brand-logo">
+          <div class="brand-icon">🏏</div>
+          <span>RALLYCADE</span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="pill-btn" id="btn-career">Career</button>
+        <button class="pill-btn" id="btn-invite">🎁 Invite · 120 XP</button>
+        <button class="pill-btn" id="btn-tv">📺 Play on TV</button>
+        <button class="pill-btn notif-badge" id="btn-notif">🔔</button>
+        <button class="pill-btn" id="btn-help">💬</button>
+        <button class="pill-btn" id="btn-settings">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="level-box">
+        <div class="level-title" id="player-level-title">Level 4 · Club Player</div>
+        <div class="xp-row">
+          <div class="xp-track"><div class="xp-fill" id="xp-bar-fill"></div></div>
+          <span id="xp-remaining-text">30 XP to Level 5</span>
+        </div>
+      </div>
+
+      <div class="streak-box">
+        <div class="streak-title">🔥 1-day streak ✓</div>
+        <div class="streak-sub">Next extra innings: tomorrow</div>
+      </div>
+
+      <div class="coins-box">
+        <div>
+          <div class="coins-count"><span id="coins-value">347</span> RallyCoins</div>
+          <div class="coins-sub" id="btn-locker">Explore Locker →</div>
+        </div>
+        <button class="pill-btn" id="btn-ad-coins">▶ Ad +20</button>
+        <button class="pill-btn" id="btn-buy-coins">Buy Coins</button>
+      </div>
+    </div>
+
+    <!-- Center Split Section -->
+    <div class="lobby-main">
+      <!-- Left Mode Info -->
+      <div class="mode-info">
+        <h1 class="mode-heading" id="mode-title">4 overs a side</h1>
+        <p class="mode-desc" id="mode-description">Bat and bowl against the computer with live camera swing tracking.</p>
+        <div class="innings-note" id="innings-status">3 free innings available · Ready to play</div>
+
+        <!-- Custom Overs Selector -->
+        <div class="custom-overs-box" id="custom-overs-panel">
+          <span>Select Overs:</span>
+          <input type="number" id="custom-overs-input" min="1" max="50" value="5" />
+          <span>Overs</span>
+        </div>
+
+        <!-- Nets Practice Drill Selector -->
+        <div class="drill-select-box" id="nets-drill-panel">
+          <label for="nets-drill-select">Coach Drill:</label>
+          <select id="nets-drill-select">
+            <option value="free">Free Nets (All Shots)</option>
+            <option value="timing">Drill 1: Sweet-Spot Timing</option>
+            <option value="placement">Drill 2: Off vs. Leg Placement</option>
+            <option value="loft">Drill 3: Lofted Sixes vs. Grounded</option>
+          </select>
+        </div>
+
+        <!-- Bowling Difficulty -->
+        <div class="difficulty-row">
+          <span class="diff-label">BOWLING</span>
+          <button class="diff-pill active" data-diff="Easy">Easy</button>
+          <button class="diff-pill" data-diff="Medium">Medium</button>
+          <button class="diff-pill" data-diff="Hard">Hard<small>Level 10</small></button>
+          <button class="diff-pill" data-diff="Legend">Legend<small>Level 30</small></button>
+        </div>
+
+        <!-- Play Action Button -->
+        <button class="play-cta-btn" id="btn-start-match">
+          <span>▶</span>
+          <span id="cta-label">Start 4-Over Match</span>
+        </button>
+      </div>
+
+      <!-- Right Mode Carousel -->
+      <div class="carousel-wrapper">
+        <div class="cards-track" id="cards-track">
+          <div class="mode-card art-chase" data-index="0">
+            <span class="card-badge">🔥 1</span>
+            <div>
+              <div class="card-title">Daily chase</div>
+              <div class="card-sub">Chase 24 in 2 overs</div>
+            </div>
+          </div>
+
+          <div class="mode-card art-match active" data-index="1">
+            <span class="card-badge">FEATURED</span>
+            <div>
+              <div class="card-title">Match</div>
+              <div class="card-sub">4 overs a side</div>
+            </div>
+          </div>
+
+          <div class="mode-card art-nets" data-index="2">
+            <span class="card-badge">COACH</span>
+            <div>
+              <div class="card-title">Nets</div>
+              <div class="card-sub">Guided practice & drills</div>
+            </div>
+          </div>
+
+          <div class="mode-card art-t20" data-index="3">
+            <span class="card-badge">PRO</span>
+            <div>
+              <div class="card-title">T20 Match</div>
+              <div class="card-sub">20 overs blitz</div>
+            </div>
+          </div>
+
+          <div class="mode-card art-odi" data-index="4">
+            <span class="card-badge">CLASSIC</span>
+            <div>
+              <div class="card-title">ODI Match</div>
+              <div class="card-sub">50 overs endurance</div>
+            </div>
+          </div>
+
+          <div class="mode-card art-custom" data-index="5">
+            <span class="card-badge">CUSTOM</span>
+            <div>
+              <div class="card-title">Custom</div>
+              <div class="card-sub">1 to 50 overs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="circle-arrow" id="btn-prev-mode">‹</button>
+          <div class="dots" id="carousel-dots">
+            <span class="dot"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <button class="circle-arrow" id="btn-next-mode">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GAMEPLAY SCREEN ==================== -->
+  <div id="game-screen">
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Top Left Score Pill -->
+    <div class="hud-score-pill">
+      <div class="hud-runs"><span id="hud-runs">0</span>/<span id="hud-wickets">0</span></div>
+      <div class="hud-overs"><span id="hud-balls">0.0</span> of <span id="hud-max-overs">4</span></div>
+      <div class="hud-diff" id="hud-diff-label">Easy</div>
+    </div>
+
+    <!-- Top Center Feedback & Coach Banner -->
+    <div class="hud-feedback-banner" id="feedback-banner">
+      <div class="banner-main" id="banner-main">Ready at the crease</div>
+      <div class="banner-sub" id="banner-sub">Swing in front of camera or press SPACE / Arrow Keys</div>
+      <div class="banner-coach" id="banner-coach">Coach Tip: Watch the ball onto the bat and keep your head steady.</div>
+    </div>
+
+    <!-- Top Right Over History -->
+    <div class="hud-balls-pill" id="over-balls-container">
+      <div class="ball-dot"></div>
+      <div class="ball-dot"></div>
+      <div class="ball-dot"></div>
+      <div class="ball-dot"></div>
+      <div class="ball-dot"></div>
+      <div class="ball-dot"></div>
+    </div>
+
+    <!-- Bottom Left Side-Angle Replay / Hawk-Eye View -->
+    <div class="hud-side-cam">
+      <canvas id="side-cam-canvas" width="240" height="135"></canvas>
+      <div class="pip-label">SIDE-ON TRACKER</div>
+    </div>
+
+    <!-- Bottom Center Controls Legend -->
+    <div class="shot-controls-hint">
+      <span>📷 <b>Camera Swing:</b> Mirror your stance & swing</span>
+      <span>|</span>
+      <span><span class="key-cap">←</span> Leg</span>
+      <span><span class="key-cap">↑</span> Loft</span>
+      <span><span class="key-cap">→</span> Off</span>
+      <span><span class="key-cap">SPACE</span> Swing</span>
+    </div>
+
+    <!-- Bottom Right Self-View Webcam + Action Buttons -->
+    <div class="hud-self-view-group">
+      <div class="self-view-box">
+        <video id="webcam-video" autoplay playsinline muted></video>
+        <canvas id="motion-overlay" width="230" height="145"></canvas>
+        <div class="motion-meter"><div id="motion-bar"></div></div>
+        <div class="self-view-tag">SELF-VIEW</div>
+      </div>
+
+      <div class="hud-controls">
+        <button class="hud-circle-btn" id="btn-recalibrate" title="Recalibrate Camera">📹</button>
+        <button class="hud-circle-btn large" id="btn-pause" title="Pause Match">❚❚</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL OVERLAY ==================== -->
+  <div id="modal-overlay">
+    <div class="modal-card">
+      <h2 id="modal-title">Match Paused</h2>
+      <div class="modal-stats" id="modal-body">
+        Current Score: 0/0 (0.0 Overs)
+      </div>
+      <div class="modal-actions">
+        <button class="pill-btn" id="btn-resume">▶ Resume</button>
+        <button class="pill-btn primary-action" id="btn-exit">🏠 Exit to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/modes.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/game3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
